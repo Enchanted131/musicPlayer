@@ -1,17 +1,11 @@
-import javazoom.jl.decoder.JavaLayerException;
-import javazoom.jl.player.Player;
-
-import java.io.InputStream;
+import com.enchanted.player.model.PlayList;
+import com.enchanted.player.model.Song;
 
 public class Test {
     public static void main(String[] args) {
-        try {
-            String resourceName = "/Opalite.mp3";
-            InputStream inputStream = Test.class.getResourceAsStream(resourceName);
-            Player player = new Player(inputStream);
-        } catch (JavaLayerException e) {
-            throw new RuntimeException(e);
-        }
-
+        PlayList playList = new PlayList();
+        playList.addSong(new Song("Opalite", "Taylor Swift", "file:///music/Opalite.mp3"));
+        playList.addSong(new Song("Question", "Taylor Swift", "file:///music/Question.mp3"));
+        System.out.println(playList.search("opalite", false).size() == 1 ? "search ok" : "search failed");
     }
 }

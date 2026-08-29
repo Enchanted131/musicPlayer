@@ -1,4 +1,14 @@
 package com.enchanted.player;
 
-public class App {
+import com.enchanted.player.gui.PlayerWindow;
+
+import javafx.application.Application;
+import javafx.stage.Stage;
+
+public class App extends Application {
+    @Override
+    public void start(Stage primaryStage) {
+        PlayerWindow window = new PlayerWindow();
+        window.show(primaryStage);
+    }
 }
